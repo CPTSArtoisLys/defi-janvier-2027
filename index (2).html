@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon défi de janvier 2027</title>
+<meta name="claude:search" content="Carnet personnel pour relever le Dry January, le Défi de janvier 2027 : un mois sans alcool. On choisit son objectif, on coche chaque jour sur un calendrier de janvier, on voit les verres évités et l'argent économisé, avec un conseil par jour et des contacts d'aide. Style calendrier mural, bleu-vert profond et corail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, encourageant, jamais culpabilisant ; on parle à chacun, simplement.
+   IDEA: le calendrier de janvier qu'on accroche au frigo et qu'on coche chaque soir.
+   PICTURE: la grande page de calendrier janvier 2027, cochable, au centre du premier écran.
+   COLOUR and TYPE: bleu-vert profond (eau d'hiver), menthe glacée, accent corail ; Outfit + Source Sans 3.
+   LAYOUT: titre court puis calendrier + compteurs ; ensuite objectif, conseils, aide, partage. */
+:root{color-scheme:light dark;--bg:light-dark(#f6fbfa,#0b1f24);--ink:light-dark(#10282e,#e6f3f1);--soft:light-dark(#4b6569,#a9c2c0);--deep:#12404a;--mint:light-dark(#dcf1ed,#133740);--card:light-dark(#fff,#0f2b31);--line:light-dark(#cfe3df,#24515a);--cor:#ff6b4a;--cor-ink:light-dark(#b93a1a,#ff9479);--ok:light-dark(#1d7a5f,#5fd3ac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+a{color:var(--cor-ink)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.pri{background:var(--cor);border-color:var(--cor);color:#1a0b06}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+input,textarea,select{font:16px "Source Sans 3",sans-serif;width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+label{font-weight:600;display:block;margin-bottom:4px}
+.tel{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.brand{background:#fff;color:#12404a;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(5vw,16px)}
+.brand img{height:clamp(52px,7vw,72px);width:auto;display:block}
+.brand span{font:600 15px Outfit,sans-serif;color:#4b6569}
+.flogo{background:#fff;border-radius:12px;padding:8px 12px;display:inline-block;margin-bottom:14px}
+.flogo img{height:56px;width:auto;display:block}
+</style>
+<header class="brand">
+  <img src="data:image/png;base64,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" alt="CPTS Artois-Lys" width="440" height="229">
+  <span>Défi de janvier 2027 · un mois sans alcool</span>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#eaf7f4}
+.hgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(22px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{color:#c8e4df;max-width:46ch}
+.tag{display:inline-block;background:var(--cor);color:#1a0b06;font-weight:700;border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.by{font-size:14px;color:#a9d3cc;margin-top:14px}
+.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.count div{border-top:2px solid #ffffff3a;padding-top:8px}
+.count b{display:block;font:800 clamp(30px,4vw,42px) Outfit;color:#fff;line-height:1.05;white-space:nowrap}
+.count span{color:#c8e4df;font-size:15px}
+.count .hot b{color:var(--cor)}
+.cal{background:#fbfefd;color:#12404a;border-radius:18px;padding:clamp(12px,2vw,20px);box-shadow:0 24px 0 -10px #0a2b32,0 30px 50px #0005;position:relative;margin:12px 0 0}
+.cal::before{content:"";position:absolute;left:18%;right:18%;top:-12px;height:24px;background:repeating-linear-gradient(90deg,#c9d9d6 0 10px,transparent 10px 44px);border-radius:6px}
+.calh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid #12404a;padding-bottom:8px;margin-bottom:8px}
+.calh strong{font:800 clamp(28px,3.6vw,38px) Outfit}.calh span{font:600 15px Outfit;color:#4b6569}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.days i{font-style:normal;font:600 12px Outfit;color:#4b6569;padding:2px 0}
+.d{aspect-ratio:1/1;min-height:0;padding:0;border-radius:9px;border:2px solid transparent;background:#e7f4f1;color:#12404a;font:700 clamp(14px,1.7vw,18px) Outfit;position:relative;display:grid;place-items:center}
+.d:hover{border-color:#9fc5bf}
+.d.sel{border-color:#12404a}
+.d.today{box-shadow:inset 0 0 0 2px var(--cor)}
+.d.ok{background:#12404a;color:#fff}
+.d.ok::after{content:"";position:absolute;inset:20%;border:3px solid var(--cor);border-radius:50%;transform:rotate(-8deg);animation:pop .35s ease-out}
+.d.bu{background:#fde3db;color:#8a2c14}
+.d.bu::after{content:"";position:absolute;left:30%;right:30%;bottom:16%;height:3px;border-radius:2px;background:#d4532f}
+@keyframes pop{from{transform:scale(.4) rotate(-30deg);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:#4b6569}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.tip{margin-top:12px;background:#e7f4f1;border-radius:12px;padding:12px 14px;color:#12404a}
+.tip b{font-family:Outfit}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}}
+</style>
+<section class="hero band" id="calendrier">
+  <div class="wrap hgrid">
+    <div>
+      <span class="tag">Du 1er au 31 janvier 2027</span>
+      <h1>Mon défi de janvier : un mois sans alcool</h1>
+      <p>Faites une pause, observez ce qui change : sommeil, forme, porte-monnaie. Chaque soir, touchez le jour du calendrier pour le cocher.</p>
+      <div class="count" aria-live="polite">
+        <div class="hot"><b id="cDays">0</b><span>jours sans alcool</span></div>
+        <div><b id="cStreak">0</b><span>jours d'affilée</span></div>
+        <div><b id="cGlass">0</b><span>verres évités</span></div>
+        <div><b id="cEuro">0 €</b><span>économisés</span></div>
+      </div>
+      <p class="by" id="startMsg"></p>
+    </div>
+    <div>
+      <figure class="cal" aria-label="Calendrier de janvier 2027">
+        <div class="calh"><strong>Janvier 2027</strong><span id="goalLbl">Objectif : 31 jours</span></div>
+        <div class="days" id="days"></div>
+        <div class="legend"><span style="--c:#12404a">Sans alcool</span><span style="--c:#fde3db">J'ai bu</span><span style="--c:#e7f4f1">Pas encore noté</span></div>
+        <div class="tip" id="tip" aria-live="polite"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.badge{border-radius:16px;padding:16px;background:var(--card);border:1.5px solid var(--line);opacity:.55}
+.badge.got{opacity:1;border-color:var(--ok);background:light-dark(#e8f7f1,#103a33)}
+.badge b{font:800 30px Outfit;display:block;color:var(--deep)}
+:root[data-theme=dark] .badge b{color:#9fe0d4}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .badge b{color:#9fe0d4}}
+.badge span{font-size:15px;color:var(--soft)}
+.slip{margin-top:18px;padding:14px 16px;border-left:4px solid var(--cor);background:light-dark(#fff3ef,#3a1e17);border-radius:8px;max-width:70ch}
+@media(max-width:700px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Mes étapes</h2>
+    <p class="lead">Chaque palier compte, même si le mois n'est pas parfait.</p>
+    <div class="badges" id="badges"></div>
+    <p class="slip"><strong>Un écart ?</strong> Ce n'est pas un échec. Notez-le, et repartez dès le lendemain : la plupart des participants qui font une pause boivent moins les mois suivants.</p>
+  </div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;font-weight:400;cursor:pointer}
+.opt input{width:22px;height:22px;flex:none;accent-color:var(--cor);margin-top:2px}
+.opt strong{display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.why{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.why label{display:flex;gap:8px;align-items:center;font-weight:400;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;margin:0;cursor:pointer}
+.why input{width:18px;height:18px;accent-color:var(--cor)}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="objectif" style="background:var(--mint)">
+  <div class="wrap pgrid">
+    <div>
+      <h2>Mon objectif</h2>
+      <p class="lead">Le défi se relève à sa façon. Choisissez ce qui vous convient.</p>
+      <div class="opts" id="goals"></div>
+    </div>
+    <div>
+      <h3>Pour calculer mes économies</h3>
+      <div class="two">
+        <div><label for="gw">Verres par semaine, d'habitude</label><input id="gw" type="number" min="0" inputmode="numeric" placeholder="Ex. 8"></div>
+        <div><label for="gp">Prix moyen d'un verre (€)</label><input id="gp" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ex. 3"></div>
+      </div>
+      <h3 style="margin-top:22px">Pourquoi je le fais</h3>
+      <div class="why" id="why"></div>
+      <label for="mine" style="margin-top:12px">Ma raison à moi</label>
+      <input id="mine" placeholder="Ex. être en forme pour le match du dimanche">
+      <p class="note">Rien n'est envoyé : tout reste sur ce téléphone ou cet ordinateur.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.tips article{background:var(--card);border-radius:16px;padding:18px;border-top:4px solid var(--cor)}
+.tips p{margin:.3em 0;color:var(--soft)}
+@media(max-width:860px){.tips{grid-template-columns:1fr}}
+</style>
+<section class="band" id="conseils">
+  <div class="wrap">
+    <h2>Pour tenir le mois</h2>
+    <div class="tips">
+      <article><h3>Prévoir les moments clés</h3><p>Repérez les situations où vous buvez d'habitude (apéro, sortie, fin de journée difficile) et préparez une alternative.</p></article>
+      <article><h3>Avoir une boisson à la main</h3><p>Eau pétillante, citron, sirop, infusion glacée, bière ou cocktail sans alcool : un verre qui vous plaît aide à dire non sans se justifier.</p></article>
+      <article><h3>Le dire autour de soi</h3><p>Proches, collègues, amis : on est souvent mieux soutenu qu'on ne le pense. Encore mieux, relevez le défi à plusieurs.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.help{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:start}
+.call{background:var(--deep);color:#eaf7f4;border-radius:18px;padding:22px}
+.call b{display:block;font:800 clamp(28px,4vw,38px) Outfit;color:#fff;white-space:nowrap}
+.call a{color:#ffb3a1}
+.warn{padding:14px 16px;border-left:4px solid var(--cor);background:light-dark(#fff3ef,#3a1e17);border-radius:8px}
+.help ul{padding-left:20px}.help li{margin:6px 0}
+@media(max-width:760px){.help{grid-template-columns:1fr}}
+</style>
+<section class="band" id="aide" style="padding-top:0">
+  <div class="wrap help">
+    <div>
+      <h2>Besoin d'un coup de main ?</h2>
+      <ul>
+        <li>Parlez-en à votre médecin, votre pharmacien ou un autre professionnel de santé : ils sont là pour vous accompagner, sans jugement.</li>
+        <li>Inscrivez-vous sur <a href="https://dryjanuary.fr">dryjanuary.fr</a> pour recevoir des conseils tout le mois.</li>
+        <li>Applications gratuites MyDéfi et Try Dry (Android et iOS).</li>
+        <li>Repères pour la suite : pas plus de 2 verres par jour, pas tous les jours, et pas plus de 10 verres par semaine.</li>
+      </ul>
+      <p class="warn"><strong>Important :</strong> si vous buvez beaucoup ou tous les jours, ou si vous ressentez tremblements, sueurs ou forte anxiété en arrêtant, n'arrêtez pas seul·e. Parlez-en d'abord à votre médecin : un arrêt brutal peut être dangereux.</p>
+    </div>
+    <aside class="call">
+      Alcool Info Service
+      <b>0 980 980 930</b>
+      <p style="margin:.4em 0 0">Appel anonyme et non surtaxé. Chat et forum sur <a href="https://www.alcool-info-service.fr">alcool-info-service.fr</a>.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+.share{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.foot{background:var(--deep);color:#c8e4df}.foot strong{color:#fff}.foot a{color:#ffb3a1}
+.dlg{display:none;margin-top:12px;padding:14px;border:2px solid var(--cor);border-radius:12px;background:var(--card);max-width:60ch}
+.dlg.show{display:block}
+</style>
+<section class="band" style="background:var(--mint)">
+  <div class="wrap">
+    <h2>Embarquez vos proches</h2>
+    <p class="lead">Le défi est plus facile à plusieurs. Partagez cette page à vos amis, votre famille, vos collègues.</p>
+    <div class="share">
+      <button class="pri" id="btnShare">Copier le lien de la page</button>
+      <button id="btnMsg">Copier un message d'invitation</button>
+      <button id="btnReset">Effacer mon calendrier</button>
+      <span class="note" id="shareMsg" aria-live="polite"></span>
+    </div>
+    <div class="dlg" id="dlg" role="alertdialog" aria-labelledby="dlgT">
+      <p id="dlgT" style="margin-top:0"><strong>Effacer votre calendrier et vos réglages ?</strong> Cette action ne peut pas être annulée.</p>
+      <div class="share"><button class="pri" id="dlgYes">Oui, effacer</button><button id="dlgNo">Annuler</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="flogo"><img src="data:image/png;base64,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" alt="CPTS Artois-Lys" width="440" height="229"></div><br>
+    <strong>Proposé par la CPTS Artois-Lys</strong>, la communauté des professionnels de santé de votre territoire, et relayé par vos soignants.<br>
+    Contact : <span class="tel">06 80 42 91 43</span> · <a href="mailto:contact@cptsartoislys.fr">contact@cptsartoislys.fr</a><br>
+    <span style="font-size:14px">Cet outil ne remplace pas l'avis d'un professionnel de santé. Aucune donnée n'est collectée.</span>
+  </div>
+</footer>
+
+<script>
+{
+const KEY='cptsal-mon-defi-janvier-2027';
+const TIPS=['C\'est parti ! Notez dans un coin pourquoi vous relevez le défi.','Hydratez-vous : une grande bouteille d\'eau à portée de main aide à passer les envies.','Faites le tour du frigo : remplacez les bouteilles par des boissons que vous aimez.','Premier week-end : prévoyez une activité le soir, ciné, balade, jeu de société.','Dites « non merci » simplement. Vous n\'avez pas à vous justifier.','Observez votre sommeil : beaucoup de participants s\'endorment mieux dès la première semaine.','Une semaine ! Offrez-vous un petit plaisir avec l\'argent économisé.','Repérez l\'heure où l\'envie arrive. Prévoyez une autre routine à ce moment-là.','Testez un cocktail sans alcool : agrumes, menthe, eau gazeuse.','L\'envie monte ? Elle passe souvent en 15 à 20 minutes. Occupez-vous les mains.','Marchez 20 minutes aujourd\'hui : bon pour le moral et pour l\'envie.','Invitez un proche à vous rejoindre pour la fin du mois.','Au restaurant, commandez en premier : c\'est plus facile de donner le ton.','Deux semaines ! Regardez votre compteur d\'économies.','Mi-parcours : notez ce qui a changé depuis le 1er janvier.','Soirée prévue ? Arrivez avec votre propre boisson sans alcool.','Prenez soin de vous : un bain, un bon livre, un film.','Pensez aux calories en moins : un verre de vin équivaut à peu près à une tranche de pain.','Pas de culpabilité si vous avez eu un écart : on repart aujourd\'hui.','Remarquez votre énergie le matin. Qu\'est-ce qui a changé ?','Trois semaines ! Vous avez installé une nouvelle habitude.','Partagez votre défi : votre exemple peut aider quelqu\'un.','Cuisinez un plat que vous aimez, accompagné d\'une boisson nouvelle.','Que voulez-vous garder après janvier ? Commencez à y réfléchir.','Repérez les situations où l\'alcool ne vous manque pas du tout.','Sortez prendre l\'air avec quelqu\'un que vous aimez.','Faites le bilan de vos économies : à quoi vont-elles servir ?','Plus que quelques jours. Vous y êtes presque !','Pensez à février : quels jours sans alcool voulez-vous garder chaque semaine ?','Avant-dernier jour : félicitez-vous pour le chemin parcouru.','Dernier jour ! Bravo. Parlez-en à votre médecin ou pharmacien si vous voulez de l\'aide pour la suite.'];
+const GOALS=[['31','Le mois complet','31 jours sans alcool, du 1er au 31 janvier.'],['21','La version « pause »','21 jours sans alcool au moins, à mon rythme.'],['14','Je réduis','Au moins 2 jours sans alcool par semaine, 14 sur le mois au moins.']];
+const WHY=['Mieux dormir','Être plus en forme','Faire des économies','Prendre soin de ma santé','Voir si j\'en suis capable','Pour mes proches'];
+const BADGES=[[1,'Premier jour'],[7,'Une semaine'],[14,'Deux semaines'],[31,'Le mois entier']];
+let S={days:{},goal:'31',w:'',p:'',why:[],mine:''};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const $=i=>document.getElementById(i);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const now=new Date(),inJan=now.getFullYear()===2027&&now.getMonth()===0,tday=inJan?now.getDate():0;
+let sel=tday||1;
+
+const cells=[];for(let i=0;i<4;i++)cells.push('<span></span>');
+for(let d=1;d<=31;d++)cells.push(`<button class="d${d===tday?' today':''}" data-d="${d}" aria-label="${d} janvier"></button>`);
+$('days').innerHTML=['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')+cells.join('');
+document.querySelectorAll('.d').forEach(b=>b.textContent=b.dataset.d);
+$('days').addEventListener('click',e=>{const b=e.target.closest('.d');if(!b)return;const d=b.dataset.d,v=S.days[d];
+  S.days[d]=v==='ok'?'bu':v==='bu'?undefined:'ok';if(!S.days[d])delete S.days[d];sel=+d;save();render()});
+
+$('goals').innerHTML=GOALS.map(([v,t,s])=>`<label class="opt"><input type="radio" name="goal" value="${v}"><span><strong>${t}</strong>${s}</span></label>`).join('');
+document.querySelectorAll('[name=goal]').forEach(r=>{r.checked=r.value===S.goal;r.addEventListener('change',()=>{S.goal=r.value;save();render()})});
+$('why').innerHTML=WHY.map((w,i)=>`<label><input type="checkbox" value="${i}"> ${w}</label>`).join('');
+$('why').querySelectorAll('input').forEach(c=>{c.checked=S.why.includes(+c.value);c.addEventListener('change',()=>{S.why=[...$('why').querySelectorAll('input:checked')].map(x=>+x.value);save()})});
+[['gw','w'],['gp','p'],['mine','mine']].forEach(([id,k])=>{$(id).value=S[k]||'';$(id).addEventListener('input',()=>{S[k]=$(id).value;save();render()})});
+
+function render(){
+  let ok=0,streak=0,best=0,run=0;
+  for(let d=1;d<=31;d++){const v=S.days[d];if(v==='ok'){ok++;run++;best=Math.max(best,run)}else run=0}
+  const last=tday||Math.max(0,...Object.keys(S.days).map(Number));
+  for(let d=last;d>=1&&S.days[d]==='ok';d--)streak++;
+  const per=(parseFloat(S.w)||0)/7,price=parseFloat(String(S.p).replace(',','.'))||0;
+  const glass=Math.round(ok*per),euro=Math.round(ok*per*price);
+  $('cDays').textContent=ok;$('cStreak').textContent=streak;$('cGlass').textContent=S.w?glass:'—';
+  $('cEuro').textContent=S.w&&S.p?euro.toLocaleString('fr-FR')+' €':'— €';
+  const g=GOALS.find(x=>x[0]===S.goal)||GOALS[0];
+  $('goalLbl').textContent=`Objectif : ${g[0]} jours · ${ok}/${g[0]}`;
+  document.querySelectorAll('.d').forEach(b=>{const v=S.days[b.dataset.d];b.classList.toggle('ok',v==='ok');b.classList.toggle('bu',v==='bu');b.classList.toggle('sel',+b.dataset.d===sel);
+    b.setAttribute('aria-label',`${b.dataset.d} janvier : ${v==='ok'?'sans alcool':v==='bu'?'j\'ai bu':'pas encore noté'}`)});
+  $('tip').innerHTML='';const t=document.createElement('b');t.textContent=`Conseil du ${sel} janvier · `;$('tip').append(t,TIPS[sel-1]);
+  $('badges').innerHTML=BADGES.map(([n,l])=>`<div class="badge${best>=n||(n===1&&ok>0)?' got':''}"><b>${n} j</b><span>${l}${n>1?' d\'affilée':''}</span></div>`).join('');
+  const start=new Date(2027,0,1),diff=Math.ceil((start-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  $('startMsg').textContent=diff>0?`Le défi commence dans ${diff} jour${diff>1?'s':''}. Vous pouvez déjà choisir votre objectif et explorer le calendrier.`:inJan?'Touchez un jour : une fois pour « sans alcool », deux fois pour « j\'ai bu », trois fois pour effacer.':'Le défi de janvier 2027 est terminé : bravo à tous les participants !';
+}
+render();
+
+const msg=t=>$('shareMsg').textContent=t;
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);msg(ok)}catch(e){msg('Copie impossible ici : copiez le lien depuis la barre d\'adresse.')}}
+$('btnShare').addEventListener('click',()=>copy(location.href.split('#')[0],'Lien copié.'));
+$('btnMsg').addEventListener('click',()=>copy(`Je relève le Défi de janvier : un mois sans alcool en janvier 2027. Tu me rejoins ? Le calendrier de la CPTS Artois-Lys pour se motiver : ${location.href.split('#')[0]}`,'Message copié, collez-le où vous voulez.'));
+$('btnReset').addEventListener('click',()=>$('dlg').classList.add('show'));
+$('dlgNo').addEventListener('click',()=>$('dlg').classList.remove('show'));
+$('dlgYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}S={days:{},goal:'31',w:'',p:'',why:[],mine:''};
+  ['gw','gp','mine'].forEach(i=>$(i).value='');document.querySelectorAll('[name=goal]').forEach(r=>r.checked=r.value==='31');$('why').querySelectorAll('input').forEach(c=>c.checked=false);
+  $('dlg').classList.remove('show');render();msg('Calendrier effacé.')});
+}
+</script>
+</body>
+</html>
