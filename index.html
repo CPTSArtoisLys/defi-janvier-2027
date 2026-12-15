@@ -84,18 +84,39 @@ label{font-weight:600;display:block;margin-bottom:4px}
       <span class="tag">Du 1er au 31 janvier 2027</span>
       <h1>Mon défi de janvier : un mois sans alcool</h1>
       <p>Faites une pause, observez ce qui change : sommeil, forme, porte-monnaie. Chaque soir, touchez le jour du calendrier pour le cocher.</p>
-      <div class="count" aria-live="polite">
+      <p>Choisissez une date dans le calendrier, puis indiquez comment s’est passée votre journée. Vous pouvez revenir sur une date pour la corriger.</p>
         <div class="hot"><b id="cDays">0</b><span>jours sans alcool</span></div>
         <div><b id="cStreak">0</b><span>jours d'affilée</span></div>
         <div><b id="cGlass">0</b><span>verres évités</span></div>
         <div><b id="cEuro">0 €</b><span>économisés</span></div>
       </div>
       <p class="by" id="startMsg"></p>
+<a href="#goals" style="color:white">Choisir mon objectif</a> · <a href="#budget" style="color:white">Estimer mes économies</a>
     </div>
     <div>
       <figure class="cal" aria-label="Calendrier de janvier 2027">
         <div class="calh"><strong>Janvier 2027</strong><span id="goalLbl">Objectif : 31 jours</span></div>
         <div class="days" id="days"></div>
+<div id="feedback" role="status" style="font-weight:600;margin:8px 0">Choisissez une date pour commencer.</div>
+<dialog id="entry" aria-labelledby="dateTitle">
+<strong id="dateTitle"></strong>
+<div id="previous"></div>
+<button id="dry">Sans alcool</button>
+<button id="drank">J’ai bu de l’alcool</button>
+<button id="undo">Effacer cette journée</button>
+<button id="cancelDay">Annuler</button>
+</dialog>
+<style>
+#entry{width:min(360px,92vw);border:0;border-radius:20px;padding:22px;background:white;color:#12404a;text-align:center}
+#entry::backdrop{background:#082c35a8}
+#dateTitle{font:700 26px Outfit,sans-serif}
+#entry button{width:100%;margin-top:10px;background:white;color:#12404a;border:1px solid #aac6c4}
+#entry #dry{background:#12404a;color:white}
+#entry #drank{background:#fde3db;color:#842e18;border-color:#efb39e}
+#entry #cancelDay{border:none;text-decoration:underline}
+#goals,#budget{scroll-margin-top:65px}
+@media(max-width:500px){.two.two{grid-template-columns:1fr}}
+</style>
         <div class="legend"><span style="--c:#12404a">Sans alcool</span><span style="--c:#fde3db">J'ai bu</span><span style="--c:#e7f4f1">Pas encore noté</span></div>
         <div class="tip" id="tip" aria-live="polite"></div>
       </figure>
@@ -143,11 +164,11 @@ label{font-weight:600;display:block;margin-bottom:4px}
       <div class="opts" id="goals"></div>
     </div>
     <div>
-      <h3>Pour calculer mes économies</h3>
+<h3 id="budget">Estimer mes économies</h3><p>Indiquez seulement votre nombre habituel de verres par semaine. Le calcul utilise un prix indicatif de 3 € par verre, que vous pouvez modifier.</p>
       <div class="two">
         <div><label for="gw">Verres par semaine, d'habitude</label><input id="gw" type="number" min="0" inputmode="numeric" placeholder="Ex. 8"></div>
-        <div><label for="gp">Prix moyen d'un verre (€)</label><input id="gp" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ex. 3"></div>
-      </div>
+        <div><label for="gp">Prix moyen d'un verre (€)</label><input id="gp" type="number" min="0" step="any" value="3" inputmode="decimal" placeholder="3"></div>
+      </div><p id="estimate" role="status"></p>
       <h3 style="margin-top:22px">Pourquoi je le fais</h3>
       <div class="why" id="why"></div>
       <label for="mine" style="margin-top:12px">Ma raison à moi</label>
@@ -244,8 +265,10 @@ const WHY=['Mieux dormir','Être plus en forme','Faire des économies','Prendre 
 const BADGES=[[1,'Premier jour'],[7,'Une semaine'],[14,'Deux semaines'],[31,'Le mois entier']];
 let S={days:{},goal:'31',w:'',p:'',why:[],mine:''};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(S.p==null||S.p===''||+S.p<0)S.p='3';
 const $=i=>document.getElementById(i);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let stored=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));stored=true}catch(e){stored=false;$('feedback').textContent='Stockage indisponible. Vos réponses seront perdues en quittant la page.'}}
 const now=new Date(),inJan=now.getFullYear()===2027&&now.getMonth()===0,tday=inJan?now.getDate():0;
 let sel=tday||1;
 
@@ -253,24 +276,42 @@ const cells=[];for(let i=0;i<4;i++)cells.push('<span></span>');
 for(let d=1;d<=31;d++)cells.push(`<button class="d${d===tday?' today':''}" data-d="${d}" aria-label="${d} janvier"></button>`);
 $('days').innerHTML=['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')+cells.join('');
 document.querySelectorAll('.d').forEach(b=>b.textContent=b.dataset.d);
-$('days').addEventListener('click',e=>{const b=e.target.closest('.d');if(!b)return;const d=b.dataset.d,v=S.days[d];
-  S.days[d]=v==='ok'?'bu':v==='bu'?undefined:'ok';if(!S.days[d])delete S.days[d];sel=+d;save();render()});
+const labelDay=v=>v==='ok'?'Sans alcool':v==='bu'?'J’ai bu de l’alcool':'Pas encore noté';
+$('days').addEventListener('click',e=>{
+ const b=e.target.closest('.d');if(!b)return;
+ sel=+b.dataset.d;render();
+ $('dateTitle').textContent=sel+(sel===1?'er':'')+' janvier 2027';
+ $('previous').textContent=labelDay(S.days[sel]);
+ $('undo').hidden=!S.days[sel];
+ $('entry').showModal();
+});
+$('cancelDay').onclick=()=>$('entry').close();
+for(const [id,value] of [['dry','ok'],['drank','bu'],['undo','']]){
+ $(id).onclick=()=>{
+ if(value)S.days[sel]=value;else delete S.days[sel];
+ save();render();$('entry').close();
+ if(stored)$('feedback').textContent=sel+' janvier · '+(value?labelDay(value)+' ✓':'Réponse effacée')+' · '+$('cDays').textContent+' j sans alcool';
+ };
+}
+
 
 $('goals').innerHTML=GOALS.map(([v,t,s])=>`<label class="opt"><input type="radio" name="goal" value="${v}"><span><strong>${t}</strong>${s}</span></label>`).join('');
 document.querySelectorAll('[name=goal]').forEach(r=>{r.checked=r.value===S.goal;r.addEventListener('change',()=>{S.goal=r.value;save();render()})});
 $('why').innerHTML=WHY.map((w,i)=>`<label><input type="checkbox" value="${i}"> ${w}</label>`).join('');
 $('why').querySelectorAll('input').forEach(c=>{c.checked=S.why.includes(+c.value);c.addEventListener('change',()=>{S.why=[...$('why').querySelectorAll('input:checked')].map(x=>+x.value);save()})});
-[['gw','w'],['gp','p'],['mine','mine']].forEach(([id,k])=>{$(id).value=S[k]||'';$(id).addEventListener('input',()=>{S[k]=$(id).value;save();render()})});
+[['gw','w'],['gp','p'],['mine','mine']].forEach(([id,k])=>{$(id).value=S[k]??'';$(id).addEventListener('input',()=>{S[k]=$(id).validity.valid?$(id).value:'';save();render()})});
+$('gp').onblur=()=>{if(S.p===''){S.p=$('gp').value='3';save();render()}};
 
 function render(){
   let ok=0,streak=0,best=0,run=0;
   for(let d=1;d<=31;d++){const v=S.days[d];if(v==='ok'){ok++;run++;best=Math.max(best,run)}else run=0}
-  const last=tday||Math.max(0,...Object.keys(S.days).map(Number));
+  const last=tday?(S.days[tday]?tday:tday-1):Math.max(0,...Object.keys(S.days).map(Number));
   for(let d=last;d>=1&&S.days[d]==='ok';d--)streak++;
   const per=(parseFloat(S.w)||0)/7,price=parseFloat(String(S.p).replace(',','.'))||0;
-  const glass=Math.round(ok*per),euro=Math.round(ok*per*price);
+  const glass=Math.round(ok*per),euro=Math.round(ok*per*price*100)/100;
   $('cDays').textContent=ok;$('cStreak').textContent=streak;$('cGlass').textContent=S.w?glass:'—';
   $('cEuro').textContent=S.w&&S.p?euro.toLocaleString('fr-FR')+' €':'— €';
+  $('estimate').textContent=!$('gw').validity.valid?'Indiquez un nombre entier positif ou nul.':!S.w?'Votre estimation apparaîtra ici.':!S.p?'Indiquez un prix positif ou nul, ou laissez vide pour revenir à 3 €.':'Économies estimées pour '+ok+' jour'+(ok>1?'s':'')+' sans alcool : '+$('cEuro').textContent+'.';
   const g=GOALS.find(x=>x[0]===S.goal)||GOALS[0];
   $('goalLbl').textContent=`Objectif : ${g[0]} jours · ${ok}/${g[0]}`;
   document.querySelectorAll('.d').forEach(b=>{const v=S.days[b.dataset.d];b.classList.toggle('ok',v==='ok');b.classList.toggle('bu',v==='bu');b.classList.toggle('sel',+b.dataset.d===sel);
@@ -278,7 +319,7 @@ function render(){
   $('tip').innerHTML='';const t=document.createElement('b');t.textContent=`Conseil du ${sel} janvier · `;$('tip').append(t,TIPS[sel-1]);
   $('badges').innerHTML=BADGES.map(([n,l])=>`<div class="badge${best>=n||(n===1&&ok>0)?' got':''}"><b>${n} j</b><span>${l}${n>1?' d\'affilée':''}</span></div>`).join('');
   const start=new Date(2027,0,1),diff=Math.ceil((start-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-  $('startMsg').textContent=diff>0?`Le défi commence dans ${diff} jour${diff>1?'s':''}. Vous pouvez déjà choisir votre objectif et explorer le calendrier.`:inJan?'Touchez un jour : une fois pour « sans alcool », deux fois pour « j\'ai bu », trois fois pour effacer.':'Le défi de janvier 2027 est terminé : bravo à tous les participants !';
+  $('startMsg').textContent=diff>0?`Le défi commence dans ${diff} jour${diff>1?'s':''}. Vous pouvez déjà choisir votre objectif et explorer le calendrier.`:inJan?'Sélectionnez une date pour noter ou corriger votre journée.':'Le défi de janvier 2027 est terminé : bravo à tous les participants !';
 }
 render();
 
@@ -290,6 +331,7 @@ $('btnReset').addEventListener('click',()=>$('dlg').classList.add('show'));
 $('dlgNo').addEventListener('click',()=>$('dlg').classList.remove('show'));
 $('dlgYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}S={days:{},goal:'31',w:'',p:'',why:[],mine:''};
   ['gw','gp','mine'].forEach(i=>$(i).value='');document.querySelectorAll('[name=goal]').forEach(r=>r.checked=r.value==='31');$('why').querySelectorAll('input').forEach(c=>c.checked=false);
+  S.p=$('gp').value='3';$('feedback').textContent='Calendrier effacé.';
   $('dlg').classList.remove('show');render();msg('Calendrier effacé.')});
 }
 </script>
