@@ -83,7 +83,7 @@ label{font-weight:600;display:block;margin-bottom:4px}
     <div>
       <span class="tag">Du 1er au 31 janvier 2027</span>
       <h1>Mon défi de janvier : un mois sans alcool</h1>
-      <p>Choisissez une date dans le calendrier, puis indiquez comment s’est passée votre journée. Vous pouvez revenir sur une date pour la corriger.</p>
+      <p>Choisissez une date dans le calendrier, puis indiquez comment s’est passée votre journée. Ouvrez « Mon journal de bord » pour raconter votre journée, même si vous n’avez pas encore choisi de réponse.</p>
       <div class="count" aria-live="polite">
         <div class="hot"><b id="cDays">0</b><span>jours sans alcool</span></div>
         <div><b id="cStreak">0</b><span>jours d'affilée</span></div>
@@ -91,21 +91,52 @@ label{font-weight:600;display:block;margin-bottom:4px}
         <div><b id="cEuro">0 €</b><span>économisés</span></div>
       </div>
       <p class="by" id="startMsg"></p>
-<a href="#goals" style="color:white">Choisir mon objectif</a> · <a href="#budget" style="color:white">Estimer mes économies</a>
+<a href="#journal" style="color:white;font-weight:bold">Relire mon journal de bord</a><br><a href="#goals" style="color:white">Choisir mon objectif</a> · <a href="#budget" style="color:white">Estimer mes économies</a>
     </div>
     <div>
       <figure class="cal" aria-label="Calendrier de janvier 2027">
         <div class="calh"><strong>Janvier 2027</strong><span id="goalLbl">Objectif : 31 jours</span></div>
         <div class="days" id="days"></div>
 <div id="feedback" role="status" style="font-weight:600;margin:8px 0">Choisissez une date pour commencer.</div>
-<dialog id="entry" aria-labelledby="dateTitle">
+<button id="afterDay" hidden>Écrire sur cette journée</button><dialog id="entry" aria-labelledby="dateTitle">
 <strong id="dateTitle"></strong>
 <div id="previous"></div>
+<button id="writeDay">✎ Mon journal de bord</button>
 <button id="dry">Sans alcool</button>
 <button id="drank">J’ai bu de l’alcool</button>
-<button id="undo">Effacer cette journée</button>
+<button id="undo">Effacer uniquement ma réponse</button>
 <button id="cancelDay">Annuler</button>
 </dialog>
+<dialog id="diary" aria-labelledby="diaryTitle">
+<div class="paper">
+<strong id="diaryTitle" tabindex="-1"></strong>
+<div id="dayStatus"></div>
+<small>Quelques mots suffisent. Toutes les questions sont facultatives. Vos notes restent dans ce navigateur et sont lisibles par toute personne qui y a accès.</small>
+<div id="prompts"></div>
+<button id="removeNote">Supprimer cette note</button>
+</div>
+<div class="actions"><div id="warning" role="alert"></div><button id="leave">Annuler</button> <button id="keep">Enregistrer ma note</button></div>
+</dialog>
+<style>
+#entry #writeDay,#keep{background:#12404a;color:white}
+#entry #writeDay{background:#e7f4f1;color:#12404a;border:2px solid #12404a}
+#diary{color-scheme:light;width:min(560px,96vw);max-height:92dvh;border:0;border-radius:20px;padding:0;background:#fff;color:#12404a;overscroll-behavior:contain}
+#diary::backdrop{background:#082c35bc}
+.paper{padding:20px}
+#diaryTitle{font:700 24px Outfit,sans-serif}
+#dayStatus{color:#376262;margin:5px 0}
+#diary label{display:block;font-weight:700;margin:16px 0 5px}
+#diary textarea,#diary select{background:#f3faf9;color:#123e46;border:1px solid #91b5b3;resize:vertical;display:block}
+#diary .actions{position:sticky;bottom:0;background:white;padding:10px;border-top:1px solid #bddbd6;text-align:center}
+#diary button{padding:0 12px}
+#removeNote,#warning{color:#963019;margin-top:8px}
+.d.written::before{content:"";position:absolute;right:2px;top:2px;background:#d75b2e;border:1px solid white;width:7px;height:7px;border-radius:50%}
+#journal{scroll-margin-top:60px;background:var(--mint)}
+#journal .wrap{max-width:780px}
+#notes details{margin:10px 0;border-radius:14px;padding:12px 16px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+#notes summary{font-weight:bold;cursor:pointer;padding:7px 0}
+#notes p{white-space:pre-wrap;margin:2px 0 14px}
+</style>
 <style>
 #entry{width:min(360px,92vw);border:0;border-radius:20px;padding:22px;background:white;color:#12404a;text-align:center}
 #entry::backdrop{background:#082c35a8}
@@ -117,12 +148,20 @@ label{font-weight:600;display:block;margin-bottom:4px}
 #goals,#budget{scroll-margin-top:65px}
 @media(max-width:500px){.two.two{grid-template-columns:1fr}}
 </style>
-        <div class="legend"><span style="--c:#12404a">Sans alcool</span><span style="--c:#fde3db">J'ai bu</span><span style="--c:#e7f4f1">Pas encore noté</span></div>
+        <div class="legend"><span style="--c:#12404a">Sans alcool</span><span style="--c:#fde3db">J'ai bu</span><span style="--c:#e7f4f1">Pas encore noté</span><span style="--c:#d75b2e">Note du journal</span></div><a href="#journal" style="color:#12404a;display:inline-block;margin-top:10px">Relire mon journal de bord</a>
         <div class="tip" id="tip" aria-live="polite"></div>
       </figure>
     </div>
   </div>
 </section>
+<section class="band" id="journal"><div class="wrap">
+<h2>Mon journal de bord</h2>
+<p>Chaque journée compte. Choisissez une date pour écrire, puis ouvrez vos notes pour voir ce qui a changé au fil du mois.</p>
+<button class="pri" id="newNote">Écrire pour le jour sélectionné</button>
+<a href="#calendrier" style="display:inline-block;padding:12px">Choisir une autre date</a>
+<div id="journalStatus" role="status"></div><div id="notes"></div>
+<small>Vos notes ne sont pas envoyées à la CPTS. Elles restent dans ce navigateur, sur cet appareil. Si vous effacez les données du site, vous perdrez vos notes.</small>
+</div></section>
 
 <style>
 .badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
@@ -237,11 +276,11 @@ label{font-weight:600;display:block;margin-bottom:4px}
     <div class="share">
       <button class="pri" id="btnShare">Copier le lien de la page</button>
       <button id="btnMsg">Copier un message d'invitation</button>
-      <button id="btnReset">Effacer mon calendrier</button>
+      <button id="btnReset">Effacer mon calendrier et mon journal</button>
       <span class="note" id="shareMsg" aria-live="polite"></span>
     </div>
     <div class="dlg" id="dlg" role="alertdialog" aria-labelledby="dlgT">
-      <p id="dlgT" style="margin-top:0"><strong>Effacer votre calendrier et vos réglages ?</strong> Cette action ne peut pas être annulée.</p>
+      <p id="dlgT" style="margin-top:0"><strong>Effacer votre calendrier, toutes vos notes et vos réglages ?</strong> Cette action ne peut pas être annulée.</p>
       <div class="share"><button class="pri" id="dlgYes">Oui, effacer</button><button id="dlgNo">Annuler</button></div>
     </div>
   </div>
@@ -276,6 +315,74 @@ const cells=[];for(let i=0;i<4;i++)cells.push('<span></span>');
 for(let d=1;d<=31;d++)cells.push(`<button class="d${d===tday?' today':''}" data-d="${d}" aria-label="${d} janvier"></button>`);
 $('days').innerHTML=['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')+cells.join('');
 document.querySelectorAll('.d').forEach(b=>b.textContent=b.dataset.d);
+const dateName=d=>d+(+d===1?'er':'')+' janvier';
+const noteKey=d=>KEY+'-journal-'+d;
+const prompts=[
+ ['feeling','Comment je me sens aujourd’hui ?','Mon humeur, mon énergie, mon sommeil…'],
+ ['reason','Qu’est-ce qui me motive aujourd’hui ?','Ce qui me donne envie de continuer…'],
+ ['hard','Qu’est-ce qui a été difficile ?','Un moment, une émotion, une situation…'],
+ ['urge','Comment ai-je vécu l’envie de boire ?',['Je préfère ne pas répondre','Je n’en ai pas ressenti','J’en ai eu envie et j’ai laissé passer l’envie','J’en ai eu envie et j’ai bu','Cela a varié dans la journée','J’en ressens encore l’envie']],
+ ['whyToday','Pourquoi, à mon avis ?','Qu’est-ce qui m’a aidé ou a rendu ce moment plus difficile ?'],
+ ['next','Qu’est-ce que je retiens pour demain ?','Une petite victoire, une idée à essayer, un soutien à demander…']
+];
+const make=(tag,txt='')=>{const el=document.createElement(tag);el.textContent=txt;return el};
+for(const [id,q,hint] of prompts){
+ const label=make('label',q);label.htmlFor=id;
+ const field=make(Array.isArray(hint)?'select':'textarea');field.id=id;
+ if(Array.isArray(hint))hint.forEach((v,i)=>field.add(new Option(v,i?v:'')));
+ else{field.placeholder=hint;field.rows=2;field.spellcheck=false;field.autocomplete='off'}
+ $('prompts').append(label,field);
+}
+let notes={},unavailable=false,original='',editing=0;
+function readNotes(){
+ notes={};unavailable=false;
+ try{for(let i=1;i<=31;i++){const n=localStorage.getItem(noteKey(i));if(n)notes[i]=JSON.parse(n)}}catch{unavailable=true}
+}
+readNotes();
+function drawNotes(){
+ $('newNote').textContent='✎ '+(notes[sel]?'Modifier':'Écrire')+' ma note du '+dateName(sel);
+ $('notes').replaceChildren();
+ if(unavailable)$('notes').append(make('p','Stockage indisponible. Vos notes ne peuvent pas être chargées.'));
+ else if(!Object.keys(notes).length)$('notes').append(make('p','Votre première note apparaîtra ici.'));
+ for(const [d,n] of Object.entries(notes)){
+ const box=make('details');box.append(make('summary',dateName(d)+' · '+labelDay(S.days[d])));
+ box.ontoggle=()=>{
+ if(!box.open){while(box.children.length>1)box.lastChild.remove();return}
+ for(const [id,q] of prompts)if(n[id])box.append(make('strong',q),make('p',n[id]));
+ const edit=make('button','Modifier ma note');edit.onclick=()=>openNote(+d);box.append(edit);
+ };
+ $('notes').append(box);
+ }
+}
+function openNote(d){
+ editing=d;readNotes();original=JSON.stringify(notes[d]||{});
+ $('diaryTitle').textContent='Mon journal · '+dateName(d);
+ $('dayStatus').textContent=labelDay(S.days[d]);
+ for(const [id] of prompts)$(id).value=notes[d]?.[id]||'';
+ $('removeNote').hidden=!notes[d];$('warning').textContent=unavailable?'Stockage indisponible. Enregistrement impossible.':'';
+ $('diary').showModal();$('diary').scrollTop=0;
+}
+$('writeDay').onclick=()=>{$('entry').close();openNote(sel)};
+$('afterDay').onclick=$('newNote').onclick=()=>openNote(sel);
+const draft=()=>Object.fromEntries(prompts.map(([id])=>[id,$(id).value.trim()]).filter(p=>p[1]));
+function leaveNote(){if(JSON.stringify(draft())===original||confirm('Quitter sans enregistrer vos modifications ?'))$('diary').close()}
+$('leave').onclick=leaveNote;
+$('diary').oncancel=e=>{e.preventDefault();leaveNote()};
+$('diary').onclose=()=>{for(const [id] of prompts)$(id).value=''};
+function keepNote(remove){
+ const n=draft(),key=noteKey(editing);
+ if(!remove&&!Object.keys(n).length){$('warning').textContent='Écrivez quelques mots ou choisissez une réponse.';return}
+ if(remove&&!confirm('Supprimer la note du '+dateName(editing)+' ? Votre réponse au calendrier sera conservée.'))return;
+ try{
+ if(unavailable|| (localStorage.getItem(key)||'{}')!==original)throw Error();
+ if(remove)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(n));
+ }catch{$('warning').textContent='Modification impossible. Vérifiez le stockage ou une modification dans un autre onglet. Votre texte reste ouvert.';return}
+ sel=editing;readNotes();$('diary').close();render();$('afterDay').hidden=true;
+ $('feedback').textContent=dateName(sel)+(remove?' · Note supprimée':' · Note enregistrée ✓');
+ $('journalStatus').textContent=$('feedback').textContent;
+}
+$('keep').onclick=()=>keepNote(false);$('removeNote').onclick=()=>keepNote(true);
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(KEY+'-journal-')){readNotes();render()}});
 const labelDay=v=>v==='ok'?'Sans alcool':v==='bu'?'J’ai bu de l’alcool':'Pas encore noté';
 $('days').addEventListener('click',e=>{
  const b=e.target.closest('.d');if(!b)return;
@@ -290,6 +397,7 @@ for(const [id,value] of [['dry','ok'],['drank','bu'],['undo','']]){
  $(id).onclick=()=>{
  if(value)S.days[sel]=value;else delete S.days[sel];
  save();render();$('entry').close();
+ $('afterDay').hidden=false;$('afterDay').textContent=(notes[sel]?'Modifier':'Écrire')+' ma note du '+dateName(sel);
  if(stored)$('feedback').textContent=sel+' janvier · '+(value?labelDay(value)+' ✓':'Réponse effacée')+' · '+$('cDays').textContent+' j sans alcool';
  };
 }
@@ -303,6 +411,7 @@ $('why').querySelectorAll('input').forEach(c=>{c.checked=S.why.includes(+c.value
 $('gp').onblur=()=>{if(S.p===''){S.p=$('gp').value='3';save();render()}};
 
 function render(){
+ drawNotes();$('afterDay').hidden=true;
   let ok=0,streak=0,best=0,run=0;
   for(let d=1;d<=31;d++){const v=S.days[d];if(v==='ok'){ok++;run++;best=Math.max(best,run)}else run=0}
   const last=tday?(S.days[tday]?tday:tday-1):Math.max(0,...Object.keys(S.days).map(Number));
@@ -315,7 +424,7 @@ function render(){
   const g=GOALS.find(x=>x[0]===S.goal)||GOALS[0];
   $('goalLbl').textContent=`Objectif : ${g[0]} jours · ${ok}/${g[0]}`;
   document.querySelectorAll('.d').forEach(b=>{const v=S.days[b.dataset.d];b.classList.toggle('ok',v==='ok');b.classList.toggle('bu',v==='bu');b.classList.toggle('sel',+b.dataset.d===sel);
-    b.setAttribute('aria-label',`${b.dataset.d} janvier : ${v==='ok'?'sans alcool':v==='bu'?'j\'ai bu':'pas encore noté'}`)});
+    b.classList.toggle('written',!!notes[b.dataset.d]);b.setAttribute('aria-label',`${b.dataset.d} janvier : ${v==='ok'?'sans alcool':v==='bu'?'j\'ai bu':'pas encore noté'}${notes[b.dataset.d]?' · note du journal':''}`)});
   $('tip').innerHTML='';const t=document.createElement('b');t.textContent=`Conseil du ${sel} janvier · `;$('tip').append(t,TIPS[sel-1]);
   $('badges').innerHTML=BADGES.map(([n,l])=>`<div class="badge${best>=n||(n===1&&ok>0)?' got':''}"><b>${n} j</b><span>${l}${n>1?' d\'affilée':''}</span></div>`).join('');
   const start=new Date(2027,0,1),diff=Math.ceil((start-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
@@ -329,7 +438,7 @@ $('btnShare').addEventListener('click',()=>copy(location.href.split('#')[0],'Lie
 $('btnMsg').addEventListener('click',()=>copy(`Je relève le Défi de janvier : un mois sans alcool en janvier 2027. Tu me rejoins ? Le calendrier de la CPTS Artois-Lys pour se motiver : ${location.href.split('#')[0]}`,'Message copié, collez-le où vous voulez.'));
 $('btnReset').addEventListener('click',()=>$('dlg').classList.add('show'));
 $('dlgNo').addEventListener('click',()=>$('dlg').classList.remove('show'));
-$('dlgYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}S={days:{},goal:'31',w:'',p:'',why:[],mine:''};
+$('dlgYes').addEventListener('click',()=>{try{for(let i=1;i<=31;i++)localStorage.removeItem(noteKey(i));localStorage.removeItem(KEY);readNotes();$('journalStatus').textContent=''}catch(e){alert('Impossible de terminer la suppression.');return}S={days:{},goal:'31',w:'',p:'',why:[],mine:''};
   ['gw','gp','mine'].forEach(i=>$(i).value='');document.querySelectorAll('[name=goal]').forEach(r=>r.checked=r.value==='31');$('why').querySelectorAll('input').forEach(c=>c.checked=false);
   S.p=$('gp').value='3';$('feedback').textContent='Calendrier effacé.';
   $('dlg').classList.remove('show');render();msg('Calendrier effacé.')});
